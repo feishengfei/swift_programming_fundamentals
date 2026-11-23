@@ -25,3 +25,23 @@ for d in 1..<10 {
         print("\(x) = \(quotient) * \(d) + \(remainder)")
     }
 }
+
+func divisionAlgorithm(x: Int, d: Int) -> String {
+    let result: String
+    let remainder  = x % d
+    let quotient = x / d
+    if remainder == 0 {
+        result = "\(x) = \(quotient) * \(d)"
+    } else {
+        result = "\(x) = \(quotient) * \(d) + \(remainder)"
+    }
+
+    return result
+}
+
+print("--------------- function call version")
+
+for d in 1...10 {
+    print(divisionAlgorithm(x: 112, d: d))
+
+}
