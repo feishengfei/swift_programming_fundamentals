@@ -14,3 +14,50 @@ var sangluan = """
 print(sangluan)
 print(greeting)
 
+for i in -3...3 {
+    print(i)
+}
+
+print("--------")
+
+for i in -3..<3 {
+    print(i)
+}
+
+print("--------")
+
+
+func sum_for_version(i: Int) -> Int
+{
+    var sum: Int = 0
+    for i in 0...i {
+        sum += i
+    }
+    return sum
+}
+
+func sum_while_version(i: Int) -> Int
+{
+    var sum: Int = 0
+    var j: Int = 0
+    while j <= i {
+        sum += j
+        j += 1
+    }
+    return sum
+}
+
+func sum_repeat_version(i: Int) -> Int
+{
+    var sum: Int = 0
+    var j: Int = 0
+    repeat{
+        sum += j
+        j += 1
+    }while j <= i
+    return sum
+}
+
+print("sum to 100 = \(sum_for_version(i:100))")
+print("sum to 100 = \(sum_while_version(i:100))")
+print("sum to 100 = \(sum_repeat_version(i:100))")
