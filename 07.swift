@@ -61,3 +61,22 @@ func sum_repeat_version(i: Int) -> Int
 print("sum to 100 = \(sum_for_version(i:100))")
 print("sum to 100 = \(sum_while_version(i:100))")
 print("sum to 100 = \(sum_repeat_version(i:100))")
+
+let x1: Bool = true
+let x2: Bool = false
+
+func guardExample(expr: Bool, str: String) 
+{
+    guard (expr) else {
+        //execute this closure
+        print("We are here because the expression \(str) was false")
+        return 
+    }
+
+    print("Have a nice day. \(str)")
+}
+
+guardExample(expr: x1, str: "x1")
+guardExample(expr: x2, str: "x2")
+guardExample(expr: 1 + 1 == 3, str: "1+1 == 3")
+guardExample(expr: 1 + 1 == 2, str: "1+1 == 2")
