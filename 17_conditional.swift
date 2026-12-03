@@ -81,3 +81,62 @@ print(implicitOpt.uppercased()) // HELLO
 
 implicitOpt = nil
 //print(implicitOpt.uppercased()) // ❌ 运行时崩溃！
+
+print("============== Switch statement and expression")
+
+let dayOfWeek = "Wednesday"
+
+func switchOnDay(_ dayOfWeek: String) -> String
+{
+    switch dayOfWeek {
+        case "Monday":
+            return "It's the start of the work week"
+        case "Tuesday":
+            return "It's still early in the week"
+        case "Wednesday":
+            return "The week is halfway through"
+        case "Thursday":
+            return "The weekend is approaching 😄"
+        case "Friday":
+            return "It's the end of the week"
+        case "Saturday", "Sunday":
+            return "Yes! It is the weekend"
+        default:
+            return #""\#(dayOfWeek)" is an invalid day of the week !"#
+
+    }
+}
+
+func switchOnDayNoReturnIfOnlyOneSwitchInFunBody(_ dayOfWeek: String) -> String
+{
+    switch dayOfWeek {
+        case "Monday":
+            "It's the start of the work week"
+        case "Tuesday":
+            "It's still early in the week"
+        case "Wednesday":
+            "The week is halfway through"
+        case "Thursday":
+            "The weekend is approaching 😄"
+        case "Friday":
+            "It's the end of the week"
+        case "Saturday", "Sunday":
+            "Yes! It is the weekend"
+        default:
+            #""\#(dayOfWeek)" is an invalid day of the week !"#
+
+    }
+}
+
+let dayArray:[String] = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday", "bird" ].sorted()
+
+for day in dayArray
+{
+print("- \(day.uppercased().prefix(3)): \(switchOnDay(day))")
+}
+print("============== If switch statement is the only expression in func, then return can be omitted")
+for day in dayArray
+{
+print("- \(day.uppercased().prefix(3)): \(switchOnDayNoReturnIfOnlyOneSwitchInFunBody(day))")
+}
+print("============== ")
