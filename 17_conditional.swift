@@ -141,3 +141,49 @@ for day in dayArray
 print("- \(day.uppercased().prefix(3)): \(switchOnDayNoReturnIfOnlyOneSwitchInFunBody(day))")
 }
 print("============== ")
+
+func positionDescription(point: (x: Int, y: Int)) -> String
+{
+    switch point {
+        case (0, 0):
+            "\(point) is at the origin"
+        case (_, 0):
+            "\(point) is on the x-axis"
+        case (0, _):
+            "\(point) is at the y-axis"
+        case (0..., 0...):
+            "\(point) is in the 1st quadrant"
+        case (..<0, 0...):
+            "\(point) is in the 2nd quadrant"
+        case (..<0, ..<0):
+            "\(point) is in the 3rd quadrant"
+        case (0..., ..<0):
+            "\(point) is in the 4th quadrant"
+        default:
+            "\(point) is at unknown position"
+    }
+}
+
+for x in -1...1 {
+    for y in -1...1 {
+        let p = (x, y)
+        print("\(p): \t \(positionDescription(point: p))")
+    }
+}
+print("============== ")
+
+func onSineOrCosine( point: (x: Double, y:Double)) -> String
+{
+    let threshold = 0.001
+    return switch point {
+        case let (x, y) where abs(y - sin(x)) < threshold || abs(y - cos(x)) < threshold:
+            "\(point) is on sine, cosine or both"
+        default:
+            "\(point) is not on sine or cosine"
+    }
+}
+
+print(onSineOrCosine(point: (5, sin(5))))
+print(onSineOrCosine(point: (71, cos(71))))
+print(onSineOrCosine(point: (71, -0.3090227281660707)))
+print(onSineOrCosine(point: (71, -0.309022728166070)))
