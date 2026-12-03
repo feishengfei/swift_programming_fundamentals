@@ -109,6 +109,7 @@ func switchOnDay(_ dayOfWeek: String) -> String
 
 func switchOnDayNoReturnIfOnlyOneSwitchInFunBody(_ dayOfWeek: String) -> String
 {
+    // print("test") //❌ 不行，有别的语句隔开
     switch dayOfWeek {
         case "Monday":
             "It's the start of the work week"
