@@ -90,3 +90,33 @@ func run(action: () -> Void) {
 run {
         print("trailing closure")
 }
+
+print("============= returning multiple results from a function") 
+
+func sizeConvert(_ length: Float) -> (yards: Float, centimeters: Float, meters: Float) {
+    let yards = length * 0.0277778
+    let centimeters = length * 2.54
+    let meters = length * 0.0254
+
+    return (yards, centimeters, meters)
+}
+
+let lengthTuple = sizeConvert(20)
+print("lengthTuple.yards:      \t\(lengthTuple.yards)")
+print("lengthTuple.centimeters:\t\(lengthTuple.centimeters)")
+print("lengthTuple.meters:     \t\(lengthTuple.meters)")
+
+print("============= In-Out parameter") 
+
+var myValue = 10
+
+func doubleValue (_ value: inout Int) -> Int
+{
+    value += value
+    return value
+}
+
+print("Before function call myValue = \(myValue)")
+print("doubleValue call returns \(doubleValue(&myValue))")
+print("After function call myValue = \(myValue)")
+
