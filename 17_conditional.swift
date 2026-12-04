@@ -45,6 +45,7 @@ let validSleep: String? = if hourSlept >= 0 {
 }
 
 // 1. 空合运算符 `??`（你现在用的，最适合给默认值）
+// The nil coalescing operator (??) allows a default value to be used in the event that an optional has a nil value.
 print(validSleep ?? "oops")
 
 // 2. if let 可选绑定（最推荐，安全解包，分分支处理）
