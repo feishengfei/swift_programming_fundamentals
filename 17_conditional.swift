@@ -188,3 +188,12 @@ print(onSineOrCosine(point: (5, sin(5))))
 print(onSineOrCosine(point: (71, cos(71))))
 print(onSineOrCosine(point: (71, -0.3090227281660707)))
 print(onSineOrCosine(point: (71, -0.309022728166070)))
+
+
+print("============== nil coalescing operator 空合并运行符")
+
+var customerName: String? = nil
+print("Welcome back, \(customerName ?? "customer")")
+
+customerName = "Smith"
+print("Welcome back, \(customerName ?? "customer")")
