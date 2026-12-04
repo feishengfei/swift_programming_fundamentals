@@ -197,3 +197,66 @@ print("Welcome back, \(customerName ?? "customer")")
 
 customerName = "Smith"
 print("Welcome back, \(customerName ?? "customer")")
+
+
+print("============== range matching")
+var temperature = 83
+
+func checkTemp(temperature: Int) {
+    switch (temperature)
+    {
+        case 0...49:
+            print("Cold")
+        case 50...79:
+            print("Warm")
+        case 80...110:
+            print("Hot")
+        default:
+            print("Temperature out of range")
+    }
+}
+
+func checkTempWhere(temperature: Int) {
+    switch (temperature)
+    {
+        case 0...49 where temperature % 2 == 0:
+            print("Cold and even")
+        case 50...79 where temperature % 2 == 0:
+            print("Warm and even")
+        case 80...110 where temperature % 2 == 0:
+            print("Hot and even")
+        default:
+            print("Temperature out of range")
+    }
+}
+
+func checkTempWhereFallThrough(temperature: Int) {
+    switch (temperature)
+    {
+        case 0...49 where temperature % 2 == 0:
+            print("Cold and even")
+            fallthrough
+
+        case 50...79 where temperature % 2 == 0:
+            print("Warm and even")
+            fallthrough
+
+        case 80...110 where temperature % 2 == 0:
+            print("Hot and even")
+            fallthrough
+
+        default:
+            print("Temperature out of range")
+    }
+}
+
+print("============== checkTemp")
+checkTemp(temperature: temperature)
+
+print("============== checkTempWhere")
+checkTempWhere(temperature: temperature)
+temperature = 54
+checkTempWhere(temperature: temperature)
+
+print("============== checkTempWhereFallThrough")
+checkTempWhereFallThrough(temperature: temperature)
