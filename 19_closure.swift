@@ -113,3 +113,14 @@ let newScheduler2 = NewTaskScheduler (prepare: {print("Prepare +++")}, x: 3) {
 }
 
 newScheduler2.start()
+
+print("================ shortand argument names")
+
+let join = { (string1: String, string2: String) -> String in string1 + string2 }
+
+let join2: (String, String) -> String = {
+    $0 + $1
+}
+
+print(join("hello", ", world"))
+print(join2("hello", ", world"))
