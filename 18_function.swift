@@ -120,3 +120,13 @@ print("Before function call myValue = \(myValue)")
 print("doubleValue call returns \(doubleValue(&myValue))")
 print("After function call myValue = \(myValue)")
 
+print("============= functions as parameter") 
+
+func inchesToFeet (_ inches: Float) -> Float
+{
+    return inches * 0.0833333
+}
+
+let toFeet = inchesToFeet
+
+let result = toFeet(10)
