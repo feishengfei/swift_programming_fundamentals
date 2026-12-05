@@ -94,3 +94,119 @@ yourClass.name = "Your SampleClass"
 print(yourClass.buildHelloMsg())
 print(myClass.buildHelloMsg())
 print("=========")
+
+
+print("")
+/*
+`enum`：定义一组固定的状态/选项。**enum 也是值类型**。
+Swift 的 enum 远超C语言的枚举，分两种形态：
+
+1. **原始值枚举 raw‑value**：每个case绑定一个底层固定值（Int/String等）
+2. **关联值枚举 associated‑value**：每个case可以随身携带任意自定义数据（最强大的特性，C/C++没有）
+*/
+print("========= Enum 基础普通枚举（无原始值、无关联值，表达状态）")
+enum Weather {
+    case sunny
+    case rainy
+    case cloudy
+}
+extension Weather {
+    func tip() -> String {
+        switch self {
+            case .sunny: return "戴帽子"
+            case .rainy: return "带雨伞"
+            case .cloudy: return "舒适"
+        }
+    }
+}
+
+let today:Weather = .rainy
+
+func weatherReport(today:Weather) -> String
+{
+    switch today {
+        case .sunny:
+            return "大太阳"
+        case .rainy:
+            return "下雨"
+        case .cloudy:
+            return "阴天"
+    }
+}
+
+print("\(weatherReport(today: today)) \ttip:\(today.tip())")
+let week:[Weather] = [.sunny, .rainy, .cloudy, .cloudy, .sunny, .sunny, .rainy]
+for day in week {
+    print("\(weatherReport(today: day)) \ttip:\(day.tip())")
+}
+
+
+print("========= Raw Value 原始值枚举 Raw Value")
+
+enum Status: Int {
+    case pending = 0
+    case success = 1
+    case fail    = 2
+}
+
+let st = Status.success
+print("\(st): rawValue:\(st.rawValue)")
+
+func outputStatus(value: Int) {
+    if let st = Status(rawValue: value) {
+        print("\(st): rawValue:\(st.rawValue)")
+    } else {
+        print("无效状态")
+    }
+}
+
+for i in -1...4 {
+    outputStatus(value: i)
+}
+
+print("========= 关联值 Associated Value（Swift枚举灵魂）")
+print("每个case可以**携带不一样的数据**，每个实例case的附带数据可以动态变化。")
+enum Temperature {
+    case hot
+    case warm
+    case cold(Int) // cold这个case附带一个Int温度
+}
+
+let t1: Temperature = .cold(-10)
+
+func checkTemp(t1: Temperature) {
+    // switch 中把关联值绑定到变量
+    switch t1 {
+        case .hot:
+            print("很热")
+        case .warm:
+            print("温暖")
+        case .cold(let degree) where degree <= 0:
+            print("结冰警告！\(degree)℃")
+        case .cold(let degree):
+            print("寒冷 \(degree)℃")
+    }
+    // 输出：结冰警告！‑10℃
+}
+
+let tempList:[Temperature] = [.hot, .warm, .cold(-10), .cold(-5), .cold(-1), .cold(0), .cold(1), .cold(2), .cold(3)]
+
+checkTemp(t1: t1)
+print()
+for t in tempList {
+    checkTemp(t1:t)
+}
+
+print("========= 如果枚举方法要修改自身case，同样要加 `mutating`。")
+
+enum Light {
+    case on, off
+    mutating func toggle() {
+        self = self == .on ? .off : .on
+    }
+}
+
+var lamp = Light.off
+print(lamp)
+lamp.toggle()
+print(lamp)
