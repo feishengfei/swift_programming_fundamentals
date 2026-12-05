@@ -11,7 +11,10 @@ class Animal {
 class Dog: Animal {
     // 重写父类方法必须写 override
     override func speak() {
+        print("dog------")
+        super.speak()
         print("woof")
+        print("dog------")
     }
 }
 
@@ -86,3 +89,60 @@ c.speak()
 
 
 */
+print("============ SavingsAccount -> BankAccount Demo")
+
+class BankAccount {
+    var accountBalance: Float
+    var accountNumber: Int
+    init(number: Int, balance: Float)
+    {
+        accountNumber = number
+        accountBalance = balance
+    }
+    func displayBalance()
+    {
+        print("Number \(accountNumber)")
+    }
+}
+
+class SavingsAccount: BankAccount {
+    var interestRate: Float = 0.0
+    func calculateInterest() -> Float
+    {
+        return interestRate * accountBalance
+    }
+
+    init(number: Int, balance: Float, rate: Float)
+    {
+        interestRate = rate
+        super.init(number:number, balance:balance)
+    }
+
+    override func displayBalance()
+    {
+        print("Number \(accountNumber)")
+        print("Current balance is \(accountBalance)")
+        print("Prevailing interest rate is \(interestRate)")
+    }
+}
+
+let savings1 = SavingsAccount(number: 12345, balance: 800.00, rate: 0.07)
+print(savings1.calculateInterest())
+savings1.displayBalance()
+
+/**************/
+print("============ Extension")
+
+extension Double {
+    var squared: Double {
+        return self * self
+    }
+    var cubed: Double {
+        return self * self * self
+    }
+}
+
+let d: Double = 3
+print("d        = \(d)")
+print("d.squred = \(d.squared)")
+print("d.cubed  = \(d.cubed)")
