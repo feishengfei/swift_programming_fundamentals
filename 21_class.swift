@@ -208,3 +208,11 @@ let A1 = makeShape(flag: true)
 let A0 = makeShape(flag: false)
 print("A0 area: \(A0.area())")
 print("A1 area: \(A1.area())")
+
+// 不写some，实际上是按any来处理的
+func makeRandomShape() -> Shape {
+    Bool.random() ? Circle(radius: 5) : Rectangle(w:5, h:3)
+}
+
+let c = makeRandomShape()
+print("c area: \(c.area())")
