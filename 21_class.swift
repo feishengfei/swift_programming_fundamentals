@@ -51,3 +51,53 @@ print("balanceLessFees: \(ba.balanceLessFees)")
 
 print("===============")
 print("lazyProperty:    \(ba.lazyProperty)")
+
+
+print("=============== PROTOCOLS")
+/*
+* Protocols
+*/
+
+class Animal {}
+protocol Speakable { func say() }
+protocol Runable { func run() }
+
+class Dog: Animal, Speakable, Runable {
+    func say()
+    {
+        print("woof")
+    }
+
+    func run()
+    {
+        print("run")
+    }
+}
+
+let d = Dog()
+d.say()
+d.run()
+
+/**********************/
+
+protocol MessageBuilder {
+    var name: String { get }
+    func buildMessage() -> String
+}
+
+class MyClass: MessageBuilder {
+    var name: String
+
+    init(name: String)
+    {
+        self.name = name
+    }
+
+    func buildMessage() -> String
+    {
+        "Hello " + name
+    }
+}
+
+let msg = MyClass(name: "felix")
+print(msg.buildMessage())
