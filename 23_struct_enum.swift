@@ -136,8 +136,8 @@ func weatherReport(today:Weather) -> String
 
 print("\(weatherReport(today: today)) \ttip:\(today.tip())")
 let week:[Weather] = [.sunny, .rainy, .cloudy, .cloudy, .sunny, .sunny, .rainy]
-for day in week {
-    print("\(weatherReport(today: day)) \ttip:\(day.tip())")
+for (idx, day) in week.enumerated() {
+    print("\(idx) \(weatherReport(today: day)) tip:\(day.tip())")
 }
 
 
